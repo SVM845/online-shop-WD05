@@ -1,7 +1,26 @@
 const gpuContainer = document.querySelector(".gpu-container");
 const cpuContainer = document.querySelector(".cpu-container");
 const ramContainer = document.querySelector(".ram-container");
-const monitorContainer = document.querySelector('.monitor-container');
+const monitorContainer = document.querySelector(".monitor-container");
+const cartIcon = document.querySelector("#cart");
+const cartSidebar = document.querySelector(".cart-sidebar");
+const cartOverlay = document.querySelector(".cart-overlay");
+const closeCart = document.querySelector(".close-cart");
+
+cartIcon.addEventListener("click", () => {
+  cartSidebar.classList.add("active");
+  cartOverlay.classList.add("active");
+});
+
+closeCart.addEventListener("click", () => {
+  cartSidebar.classList.remove("active");
+  cartOverlay.classList.remove("active");
+});
+
+cartOverlay.addEventListener("click", () => {
+  cartSidebar.classList.remove("active");
+  cartOverlay.classList.remove("active");
+});
 
 const products = [
   {
@@ -245,8 +264,6 @@ const products = [
 ];
 
 products.forEach((product) => {
-
-
   if (product.category === "gpu") {
     const cardHTML = `
     <article class="gpu-card">
@@ -256,9 +273,7 @@ products.forEach((product) => {
     </article>
 `;
     gpuContainer.insertAdjacentHTML("beforeend", cardHTML);
-  }
-  
-  else if (product.category === "cpu") {
+  } else if (product.category === "cpu") {
     const cardHTML = `
     <article class="gpu-card">
         <img src="${product.image}" alt="${product.name}">
@@ -267,9 +282,7 @@ products.forEach((product) => {
     </article>
 `;
     cpuContainer.insertAdjacentHTML("beforeend", cardHTML);
-  } 
-  
-  else if (product.category === "ram") {
+  } else if (product.category === "ram") {
     const cardHTML = `
     <article class="gpu-card">
         <img src="${product.image}" alt="${product.name}">
@@ -278,9 +291,7 @@ products.forEach((product) => {
     </article>
 `;
     ramContainer.insertAdjacentHTML("beforeend", cardHTML);
-  }
-
-  else if (product.category === "monitor") {
+  } else if (product.category === "monitor") {
     const cardHTML = `
     <article class="gpu-card">
         <img src="${product.image}" alt="${product.name}">
@@ -291,8 +302,6 @@ products.forEach((product) => {
     monitorContainer.insertAdjacentHTML("beforeend", cardHTML);
   }
 });
-
-
 
 gpuContainer.addEventListener("wheel", (event) => {
   event.preventDefault();
@@ -310,4 +319,3 @@ monitorContainer.addEventListener("wheel", (event) => {
   event.preventDefault();
   monitorContainer.scrollLeft += event.deltaY;
 });
-
