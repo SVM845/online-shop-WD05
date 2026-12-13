@@ -1,33 +1,46 @@
+/*  SELECT ELEMENTS  */
+
 const gpuContainer = document.querySelector(".gpu-container");
 const cpuContainer = document.querySelector(".cpu-container");
 const ramContainer = document.querySelector(".ram-container");
 const monitorContainer = document.querySelector(".monitor-container");
+
 const cartIcon = document.querySelector("#cart");
 const cartSidebar = document.querySelector(".cart-sidebar");
 const cartOverlay = document.querySelector(".cart-overlay");
 const closeCart = document.querySelector(".close-cart");
 
+const cartItems = document.querySelector(".cart-items");
+const cartTotal = document.querySelector(".cart-total");
+const cartCount = document.querySelector(".cart-count");
+const checkoutBtn = document.querySelector(".checkout-btn");
 
-// cart handling
-// when cart icon is clicked js adds the active class to sidebar and overlay classes and translates X to 0 instead of -100%
-cartIcon.addEventListener("click", () => {
+
+/*  CART OPEN / CLOSE  */
+
+function openCart() {
   cartSidebar.classList.add("active");
   cartOverlay.classList.add("active");
-});
+}
 
-closeCart.addEventListener("click", () => {
+function closeCartSidebar() {
   cartSidebar.classList.remove("active");
   cartOverlay.classList.remove("active");
-});
+}
 
-cartOverlay.addEventListener("click", () => {
-  cartSidebar.classList.remove("active");
-  cartOverlay.classList.remove("active");
-});
+cartIcon.addEventListener("click", openCart);
+
+closeCart.addEventListener("click", closeCartSidebar);
+
+cartOverlay.addEventListener("click", closeCartSidebar);
 
 
-// products are stored in an array of objecs
+/*  PRODUCTS ARRAY  */
+
 const products = [
+
+  // GPU
+
   {
     id: 1,
     name: "RX 9070 XT",
@@ -92,6 +105,9 @@ const products = [
     image: "./images/GPU/4.jpg",
   },
 
+
+  // CPU
+
   {
     id: 9,
     name: "core ultra 9 790",
@@ -139,6 +155,10 @@ const products = [
     category: "cpu",
     image: "./images/CPU/ryzen9000.jpg",
   },
+
+
+  // RAM
+
   {
     id: 15,
     name: "8GB DDR4",
@@ -157,7 +177,7 @@ const products = [
 
   {
     id: 17,
-    name: "64GB DDR5 ",
+    name: "64GB DDR5",
     price: 290,
     category: "ram",
     image: "./images/RAM/3.jpg",
@@ -202,6 +222,9 @@ const products = [
     category: "ram",
     image: "./images/RAM/8.jpg",
   },
+
+
+  // MONITORS
 
   {
     id: 23,
@@ -266,67 +289,398 @@ const products = [
     category: "monitor",
     image: "./images/Monitor/8.jpg",
   },
+
 ];
 
 
+/*  PRODUCT RENDERING  */
 
-// we filter products by category
-// each product category goes to its specified container inside html and is styles with proper css class and styles
+// Connect each category to its container.
+
+const containers = {
+  gpu: gpuContainer,
+  cpu: cpuContainer,
+  ram: ramContainer,
+  monitor: monitorContainer,
+};
+
+
+// Generate product cards.
+
 products.forEach((product) => {
-  if (product.category === "gpu") {
-    const cardHTML = `
-    <article class="gpu-card">
-        <img src="${product.image}" alt="${product.name}">
-        <h3>${product.name}</h3>
-        <p>${product.price} میلیون تومان</p> 
+
+  const cardHTML = `
+
+    <article class="card" data-id="${product.id}">
+
+      <img src="${product.image}" alt="${product.name}">
+
+      <h3>${product.name}</h3>
+
+      <p>${product.price} دلار</p>
+
     </article>
-`;
-    gpuContainer.insertAdjacentHTML("beforeend", cardHTML);
-  } else if (product.category === "cpu") {
-    const cardHTML = `
-    <article class="gpu-card">
-        <img src="${product.image}" alt="${product.name}">
-        <h3>${product.name}</h3>
-        <p>${product.price} میلیون تومان</p> 
-    </article>
-`;
-    cpuContainer.insertAdjacentHTML("beforeend", cardHTML);
-  } else if (product.category === "ram") {
-    const cardHTML = `
-    <article class="gpu-card">
-        <img src="${product.image}" alt="${product.name}">
-        <h3>${product.name}</h3>
-        <p>${product.price} میلیون تومان</p> 
-    </article>
-`;
-    ramContainer.insertAdjacentHTML("beforeend", cardHTML);
-  } else if (product.category === "monitor") {
-    const cardHTML = `
-    <article class="gpu-card">
-        <img src="${product.image}" alt="${product.name}">
-        <h3>${product.name}</h3>
-        <p>${product.price} میلیون تومان</p> 
-    </article>
-`;
-    monitorContainer.insertAdjacentHTML("beforeend", cardHTML);
+
+  `;
+
+  containers[product.category].insertAdjacentHTML(
+    "beforeend",
+    cardHTML
+  );
+
+});
+
+
+/*  HORIZONTAL SCROLL  */
+
+const allContainers = [
+  gpuContainer,
+  cpuContainer,
+  ramContainer,
+  monitorContainer
+];
+
+allContainers.forEach((container) => {
+
+  container.addEventListener("wheel", (event) => {
+
+    event.preventDefault();
+
+    container.scrollLeft += event.deltaY;
+
+  }, { passive: false });
+
+});
+
+
+/*  CART DATA  */
+
+// Load saved cart from localStorage.
+
+let cart = [];
+
+try {
+
+  const savedCart = JSON.parse(
+    localStorage.getItem("svm-cart")
+  );
+
+  if (Array.isArray(savedCart)) {
+
+    cart = savedCart.filter((item) => {
+
+      const validProduct = products.find(
+        (product) => product.id === item.id
+      );
+
+      return (
+        validProduct &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+      );
+
+    }).map((item) => {
+
+      const product = products.find(
+        (product) => product.id === item.id
+      );
+
+      return {
+        ...product,
+        quantity: item.quantity
+      };
+
+    });
+
   }
+
+} catch (error) {
+
+  console.error("Could not load cart:", error);
+
+  cart = [];
+
+}
+
+
+/*  SAVE CART  */
+
+function saveCart() {
+
+  localStorage.setItem(
+    "svm-cart",
+    JSON.stringify(cart)
+  );
+
+}
+
+
+/*  ADD TO CART  */
+
+// Event delegation for all product categories.
+
+document.querySelector(".products-container")
+  .addEventListener("click", (event) => {
+
+    const card = event.target.closest(".card");
+
+    if (!card) return;
+
+    const productId = Number(card.dataset.id);
+
+    const existingProduct = cart.find(
+      (item) => item.id === productId
+    );
+
+    if (existingProduct) {
+
+      existingProduct.quantity++;
+
+    } else {
+
+      const product = products.find(
+        (item) => item.id === productId
+      );
+
+      if (!product) return;
+
+      cart.push({
+        ...product,
+        quantity: 1
+      });
+
+    }
+
+    renderCart();
+
+  });
+
+
+/*  RENDER CART  */
+
+function renderCart() {
+
+  cartItems.innerHTML = "";
+
+
+  // Empty cart message.
+
+  if (cart.length === 0) {
+
+    cartItems.innerHTML = `
+      <p class="empty-cart">
+        سبد خرید شما خالی است!
+      </p>
+    `;
+
+  }
+
+
+  // Generate cart items.
+
+  cart.forEach((product) => {
+
+    const cartItemHTML = `
+
+      <article class="cart-item" data-id="${product.id}">
+
+        <img src="${product.image}" alt="${product.name}">
+
+        <div class="cart-item-info">
+
+          <h3>${product.name}</h3>
+
+          <p>${product.price} دلار</p>
+
+          <div class="quantity-controls">
+
+            <button
+              class="quantity-btn"
+              data-action="increase"
+              aria-label="افزایش تعداد">
+              +
+            </button>
+
+            <span>${product.quantity}</span>
+
+            <button
+              class="quantity-btn"
+              data-action="decrease"
+              aria-label="کاهش تعداد">
+              -
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+          class="remove-item"
+          data-action="remove"
+          aria-label="حذف محصول">
+          &times;
+        </button>
+
+      </article>
+
+    `;
+
+    cartItems.insertAdjacentHTML(
+      "beforeend",
+      cartItemHTML
+    );
+
+  });
+
+
+  updateCartTotal();
+
+  updateCartCount();
+
+  saveCart();
+
+}
+
+
+/*  CART BUTTON HANDLING  */
+
+cartItems.addEventListener("click", (event) => {
+
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  const cartItem = button.closest(".cart-item");
+
+  if (!cartItem) return;
+
+  const productId = Number(cartItem.dataset.id);
+
+  const product = cart.find(
+    (item) => item.id === productId
+  );
+
+  if (!product) return;
+
+  const action = button.dataset.action;
+
+
+  // Increase quantity.
+
+  if (action === "increase") {
+
+    product.quantity++;
+
+  }
+
+
+  // Decrease quantity.
+
+  else if (action === "decrease") {
+
+    product.quantity--;
+
+    if (product.quantity <= 0) {
+
+      cart = cart.filter(
+        (item) => item.id !== productId
+      );
+
+    }
+
+  }
+
+
+  // Remove product completely.
+
+  else if (action === "remove") {
+
+    cart = cart.filter(
+      (item) => item.id !== productId
+    );
+
+  }
+
+
+  renderCart();
+
 });
 
 
-// adds horizentall scrol with mouse for each section
-gpuContainer.addEventListener("wheel", (event) => {
-  event.preventDefault();
-  gpuContainer.scrollLeft += event.deltaY;
+/*  UPDATE TOTAL PRICE  */
+
+function updateCartTotal() {
+
+  const total = cart.reduce((sum, product) => {
+
+    return sum + product.price * product.quantity;
+
+  }, 0);
+
+  cartTotal.textContent = total.toLocaleString("fa-IR");
+
+}
+
+
+/*  UPDATE CART COUNT  */
+
+function updateCartCount() {
+
+  const totalItems = cart.reduce((sum, product) => {
+
+    return sum + product.quantity;
+
+  }, 0);
+
+  cartCount.textContent = totalItems.toLocaleString("fa-IR");
+
+}
+
+
+/*  CHECKOUT  */
+
+checkoutBtn.addEventListener("click", () => {
+
+  if (cart.length === 0) {
+
+    alert("سبد خرید شما خالی است!");
+
+    return;
+
+  }
+
+
+  const total = cart.reduce((sum, product) => {
+
+    return sum + product.price * product.quantity;
+
+  }, 0);
+
+
+  const confirmed = confirm(
+
+    `مجموع خرید شما: ${total.toLocaleString("fa-IR")} دلار\nآیا ادامه می‌دهید؟`
+
+  );
+
+
+  if (confirmed) {
+
+    alert("خرید آزمایشی با موفقیت انجام شد!");
+
+    cart = [];
+
+    renderCart();
+
+    closeCartSidebar();
+
+  }
+
 });
-cpuContainer.addEventListener("wheel", (event) => {
-  event.preventDefault();
-  cpuContainer.scrollLeft += event.deltaY;
-});
-ramContainer.addEventListener("wheel", (event) => {
-  event.preventDefault();
-  ramContainer.scrollLeft += event.deltaY;
-});
-monitorContainer.addEventListener("wheel", (event) => {
-  event.preventDefault();
-  monitorContainer.scrollLeft += event.deltaY;
-});
+
+
+/*  INITIALIZE CART  */
+
+// Render saved cart when the page loads.
+
+renderCart();
