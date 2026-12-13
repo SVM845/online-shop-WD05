@@ -7,6 +7,9 @@ const cartSidebar = document.querySelector(".cart-sidebar");
 const cartOverlay = document.querySelector(".cart-overlay");
 const closeCart = document.querySelector(".close-cart");
 
+
+// cart handling
+// when cart icon is clicked js adds the active class to sidebar and overlay classes and translates X to 0 instead of -100%
 cartIcon.addEventListener("click", () => {
   cartSidebar.classList.add("active");
   cartOverlay.classList.add("active");
@@ -22,6 +25,8 @@ cartOverlay.addEventListener("click", () => {
   cartOverlay.classList.remove("active");
 });
 
+
+// products are stored in an array of objecs
 const products = [
   {
     id: 1,
@@ -263,6 +268,10 @@ const products = [
   },
 ];
 
+
+
+// we filter products by category
+// each product category goes to its specified container inside html and is styles with proper css class and styles
 products.forEach((product) => {
   if (product.category === "gpu") {
     const cardHTML = `
@@ -303,6 +312,8 @@ products.forEach((product) => {
   }
 });
 
+
+// adds horizentall scrol with mouse for each section
 gpuContainer.addEventListener("wheel", (event) => {
   event.preventDefault();
   gpuContainer.scrollLeft += event.deltaY;

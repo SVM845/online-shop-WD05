@@ -21,18 +21,16 @@ body {
   color: #1e293b;
 }
 
-/* ================= HEADER ================= */
+/* HEADER */
 
 .header {
   width: 100%;
   min-height: 105px;
   padding: 10px 35px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 30px;
-
   background: #111827;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
@@ -43,7 +41,6 @@ body {
   display: flex;
   align-items: center;
   gap: 30px;
-
   flex: 1;
   min-width: 0;
 }
@@ -55,20 +52,17 @@ body {
   flex-shrink: 0;
 }
 
-/* ================= SEARCH BAR ================= */
+/*  SEARCH BAR  */
 
 .search-bar {
   display: flex;
   align-items: center;
-
   width: 100%;
   max-width: 750px;
   height: 50px;
-
   border: 1px solid #374151;
   border-radius: 12px;
   background: #1f2937;
-
   overflow: hidden;
   transition: 0.3s;
 }
@@ -82,15 +76,11 @@ body {
   flex: 1;
   min-width: 0;
   height: 100%;
-
   padding: 0 15px;
-
   border: none;
   outline: none;
-
   background: transparent;
   color: white;
-
   text-align: right;
   font-size: 15px;
 }
@@ -105,14 +95,11 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-
   height: 100%;
   padding: 0 18px;
-
   border: none;
   background: #2563eb;
   color: white;
-
   cursor: pointer;
   transition: 0.25s;
 }
@@ -121,7 +108,7 @@ body {
   background: #1d4ed8;
 }
 
-/* ================= LEFT SECTION ================= */
+/*LEFT SECTION */
 
 .header-left-items {
   flex-shrink: 0;
@@ -131,13 +118,13 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-
   gap: 50px;
   padding: 0;
-
   list-style: none;
 }
 
+/* note: white-space saved my left section header
+it doesnt let the text be divided to lines and will make it always one line */
 .header-ul li {
   display: flex;
   align-items: center;
@@ -160,18 +147,15 @@ body {
   font-weight: bold;
 }
 
-/* ================= SVG ICONS ================= */
+/* SVG ICONS*/
 
 .cart-icon,
 .theme-icon {
   display: block;
-
   width: 27px;
   height: 27px;
-
   color: #e5e7eb;
   cursor: pointer;
-
   transition: 0.25s;
 }
 
@@ -181,15 +165,13 @@ body {
   transform: translateY(-3px);
 }
 
-/* ================= PRODUCTS SECTION ================= */
+/*PRODUCTS SECTION*/
 
 .products-container {
   width: 100%;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 15px;
   padding: 35px 0;
 }
@@ -197,66 +179,52 @@ body {
 .products-container h1 {
   width: 90%;
   text-align: right;
-
   font-size: 23px;
   font-weight: 700;
-
   color: #1e293b;
   margin-top: 15px;
 }
 
-/* ================= PRODUCT CONTAINERS ================= */
+/*PRODUCT CONTAINERS */
 
 .gpu-container,
 .cpu-container,
 .ram-container,
 .monitor-container {
   width: 90%;
-
   display: flex;
   gap: 20px;
-
   padding: 20px;
-
   overflow-x: auto;
   overflow-y: hidden;
-
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
-
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-
   scrollbar-width: thin;
   scrollbar-color: #94a3b8 #f1f5f9;
 }
 
-/* ================= PRODUCT CARDS ================= */
+/*PRODUCT CARDS*/
 
 .gpu-card {
   flex: 0 0 250px;
-
   height: 330px;
   padding: 18px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
-
   cursor: pointer;
-
   transition: 0.3s ease;
 }
 
 .gpu-card:hover {
   transform: translateY(-6px);
   border-color: #93c5fd;
-
   box-shadow: 0 12px 25px rgba(37, 99, 235, 0.1);
 }
 
@@ -265,9 +233,7 @@ body {
 .gpu-card img {
   width: 100%;
   height: 180px;
-
   object-fit: contain;
-
   transition: 0.3s;
 }
 
@@ -291,6 +257,7 @@ body {
   color: #2563eb;
 }
 
+/* footer / credit */
 .site-footer {
   margin-top: 80px;
   padding: 30px 20px;
@@ -356,22 +323,16 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-
   width: 400px;
   max-width: 85%;
   height: 100%;
-
   background: #111827;
   color: white;
-
   z-index: 1000;
-
   transform: translateX(-100%);
   transition: transform 0.35s ease;
-
   display: flex;
   flex-direction: column;
-
   border-right: 1px solid rgba(96, 165, 250, 0.2);
 }
 
@@ -432,3 +393,4 @@ body {
   border-radius: 8px;
   cursor: pointer;
 }
+
