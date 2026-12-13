@@ -46,7 +46,7 @@ const products = [
     name: "RX 9070 XT",
     price: 120,
     category: "gpu",
-    image: "./images/GPU/9070.png",
+    image: "/images/GPU/9070.png",
   },
 
   {
@@ -54,7 +54,7 @@ const products = [
     name: "RX 9060 XT",
     price: 100,
     category: "gpu",
-    image: "./images/GPU/9060.png",
+    image: "/images/GPU/9060.png",
   },
 
   {
@@ -62,7 +62,7 @@ const products = [
     name: "RX 6800 XT",
     price: 90,
     category: "gpu",
-    image: "./images/GPU/6800XT.jpg",
+    image: "/images/GPU/6800XT.jpg",
   },
 
   {
@@ -70,7 +70,7 @@ const products = [
     name: "RTX 5080",
     price: 230,
     category: "gpu",
-    image: "./images/GPU/5080.jpg",
+    image: "/images/GPU/5080.jpg",
   },
 
   {
@@ -78,7 +78,7 @@ const products = [
     name: "RTX 5060",
     price: 200,
     category: "gpu",
-    image: "./images/GPU/5060.png",
+    image: "/images/GPU/5060.png",
   },
 
   {
@@ -86,7 +86,7 @@ const products = [
     name: "RTX 5090 TI",
     price: 120,
     category: "gpu",
-    image: "./images/GPU/2.png",
+    image: "/images/GPU/2.png",
   },
 
   {
@@ -94,7 +94,7 @@ const products = [
     name: "RX 7950 XT",
     price: 100,
     category: "gpu",
-    image: "./images/GPU/3.jpg",
+    image: "/images/GPU/3.jpg",
   },
 
   {
@@ -102,7 +102,7 @@ const products = [
     name: "RX 9080 XT",
     price: 240,
     category: "gpu",
-    image: "./images/GPU/4.jpg",
+    image: "/images/GPU/4.jpg",
   },
 
 
@@ -113,7 +113,7 @@ const products = [
     name: "core ultra 9 790",
     price: 70,
     category: "cpu",
-    image: "./images/CPU/core 9 ultra.jpg",
+    image: "/images/CPU/core 9 ultra.jpg",
   },
 
   {
@@ -121,7 +121,7 @@ const products = [
     name: "core 5 ultra 545",
     price: 45,
     category: "cpu",
-    image: "./images/CPU/core ultra 5.png",
+    image: "/images/CPU/core ultra 5.png",
   },
 
   {
@@ -129,7 +129,7 @@ const products = [
     name: "i9 9900k",
     price: 80,
     category: "cpu",
-    image: "./images/CPU/i9 9900k.jpg",
+    image: "/images/CPU/i9 9900k.jpg",
   },
 
   {
@@ -137,7 +137,7 @@ const products = [
     name: "Ryzen 3 3500",
     price: 15,
     category: "cpu",
-    image: "./images/CPU/ryzeb.jpg",
+    image: "/images/CPU/ryzeb.jpg",
   },
 
   {
@@ -145,7 +145,7 @@ const products = [
     name: "Ryzen 5 5600",
     price: 20,
     category: "cpu",
-    image: "./images/CPU/ryzen.jpg",
+    image: "/images/CPU/ryzen.jpg",
   },
 
   {
@@ -153,7 +153,7 @@ const products = [
     name: "Ryzen 9 9000",
     price: 40,
     category: "cpu",
-    image: "./images/CPU/ryzen9000.jpg",
+    image: "/images/CPU/ryzen9000.jpg",
   },
 
 
@@ -164,7 +164,7 @@ const products = [
     name: "8GB DDR4",
     price: 30,
     category: "ram",
-    image: "./images/RAM/1.jpg",
+    image: "/images/RAM/1.jpg",
   },
 
   {
@@ -172,7 +172,7 @@ const products = [
     name: "8GB DDR5",
     price: 40,
     category: "ram",
-    image: "./images/RAM/2.jpg",
+    image: "/images/RAM/2.jpg",
   },
 
   {
@@ -180,7 +180,7 @@ const products = [
     name: "64GB DDR5",
     price: 290,
     category: "ram",
-    image: "./images/RAM/3.jpg",
+    image: "/images/RAM/3.jpg",
   },
 
   {
@@ -188,7 +188,7 @@ const products = [
     name: "64GB DDR4",
     price: 225,
     category: "ram",
-    image: "./images/RAM/4.png",
+    image: "/images/RAM/4.png",
   },
 
   {
@@ -196,7 +196,7 @@ const products = [
     name: "8GB DDR5",
     price: 80,
     category: "ram",
-    image: "./images/RAM/5.jpg",
+    image: "/images/RAM/5.jpg",
   },
 
   {
@@ -204,7 +204,7 @@ const products = [
     name: "16GB DDR4",
     price: 58,
     category: "ram",
-    image: "./images/RAM/6.jpg",
+    image: "/images/RAM/6.jpg",
   },
 
   {
@@ -212,7 +212,7 @@ const products = [
     name: "32GB DDR5",
     price: 160,
     category: "ram",
-    image: "./images/RAM/7.png",
+    image: "/images/RAM/7.png",
   },
 
   {
@@ -220,7 +220,7 @@ const products = [
     name: "32GB DDR4",
     price: 100,
     category: "ram",
-    image: "./images/RAM/8.jpg",
+    image: "/images/RAM/8.jpg",
   },
 
 
@@ -231,7 +231,7 @@ const products = [
     name: "LG 32 Inch 4K",
     price: 120,
     category: "monitor",
-    image: "./images/Monitor/1.jpg",
+    image: "/images/Monitor/1.jpg",
   },
 
   {
@@ -239,7 +239,7 @@ const products = [
     name: "LG 27 Inch FHD",
     price: 100,
     category: "monitor",
-    image: "./images/Monitor/2.png",
+    image: "/images/Monitor/2.png",
   },
 
   {
@@ -247,7 +247,7 @@ const products = [
     name: "ASUS ROG 32 Inch QHD",
     price: 160,
     category: "monitor",
-    image: "./images/Monitor/3.jpg",
+    image: "/images/Monitor/3.jpg",
   },
 
   {
@@ -255,7 +255,7 @@ const products = [
     name: "SAMSUNG 48 Inch OLED",
     price: 400,
     category: "monitor",
-    image: "./images/Monitor/4.jpg",
+    image: "/images/Monitor/4.jpg",
   },
 
   {
@@ -263,7 +263,7 @@ const products = [
     name: "SAMSUNG 49 Inch OLED",
     price: 434,
     category: "monitor",
-    image: "./images/Monitor/5.jpg",
+    image: "/images/Monitor/5.jpg",
   },
 
   {
@@ -271,7 +271,7 @@ const products = [
     name: "SAMSUNG 28 Inch FHD",
     price: 90,
     category: "monitor",
-    image: "./images/Monitor/6.jpg",
+    image: "/images/Monitor/6.jpg",
   },
 
   {
@@ -279,7 +279,7 @@ const products = [
     name: "ASUS 34 inch 4K",
     price: 190,
     category: "monitor",
-    image: "./images/Monitor/7.jpg",
+    image: "/images/Monitor/7.jpg",
   },
 
   {
@@ -287,7 +287,7 @@ const products = [
     name: "ASUS 32 inch QHD",
     price: 150,
     category: "monitor",
-    image: "./images/Monitor/8.jpg",
+    image: "/images/Monitor/8.jpg",
   },
 
 ];
