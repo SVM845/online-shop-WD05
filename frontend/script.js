@@ -38,9 +38,7 @@ cartOverlay.addEventListener("click", closeCartSidebar);
 /*  PRODUCTS ARRAY  */
 
 const products = [
-
   // GPU
-
   {
     id: 1,
     name: "RX 9070 XT",
@@ -294,9 +292,7 @@ const products = [
 
 
 /*  PRODUCT RENDERING  */
-
 // Connect each category to its container.
-
 const containers = {
   gpu: gpuContainer,
   cpu: cpuContainer,
@@ -306,19 +302,13 @@ const containers = {
 
 
 // Generate product cards.
-
 products.forEach((product) => {
 
   const cardHTML = `
-
     <article class="card" data-id="${product.id}">
-
       <img src="${product.image}" alt="${product.name}">
-
       <h3>${product.name}</h3>
-
       <p>${product.price} دلار</p>
-
     </article>
 
   `;
@@ -343,20 +333,15 @@ const allContainers = [
 allContainers.forEach((container) => {
 
   container.addEventListener("wheel", (event) => {
-
     event.preventDefault();
-
     container.scrollLeft += event.deltaY;
-
   }, { passive: false });
 
 });
 
 
 /*  CART DATA  */
-
 // Load saved cart from localStorage.
-
 let cart = [];
 
 try {
@@ -366,9 +351,7 @@ try {
   );
 
   if (Array.isArray(savedCart)) {
-
     cart = savedCart.filter((item) => {
-
       const validProduct = products.find(
         (product) => product.id === item.id
       );
@@ -380,7 +363,6 @@ try {
       );
 
     }).map((item) => {
-
       const product = products.find(
         (product) => product.id === item.id
       );
@@ -395,9 +377,7 @@ try {
   }
 
 } catch (error) {
-
   console.error("Could not load cart:", error);
-
   cart = [];
 
 }
@@ -423,19 +403,14 @@ document.querySelector(".products-container")
   .addEventListener("click", (event) => {
 
     const card = event.target.closest(".card");
-
     if (!card) return;
-
     const productId = Number(card.dataset.id);
-
     const existingProduct = cart.find(
       (item) => item.id === productId
     );
 
     if (existingProduct) {
-
       existingProduct.quantity++;
-
     } else {
 
       const product = products.find(
@@ -481,19 +456,12 @@ function renderCart() {
   cart.forEach((product) => {
 
     const cartItemHTML = `
-
       <article class="cart-item" data-id="${product.id}">
-
         <img src="${product.image}" alt="${product.name}">
-
         <div class="cart-item-info">
-
           <h3>${product.name}</h3>
-
           <p>${product.price} دلار</p>
-
           <div class="quantity-controls">
-
             <button
               class="quantity-btn"
               data-action="increase"
