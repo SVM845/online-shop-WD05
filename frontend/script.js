@@ -652,3 +652,74 @@ checkoutBtn.addEventListener("click", () => {
 // Render saved cart when the page loads.
 
 renderCart();
+
+async function checkAuthStatus() {
+  const authLink = document.getElementById("auth-link");
+  const token = sessionStorage.getItem("authToken");
+
+  // No token means the user is logged out
+  if (!token) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "http://127.0.0.1:8000/api/users/profile/",
+      {
+        method: "GET",
+        headers: {
+          "Authorization": `Token ${token}`
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (response.ok) {
+      authLink.textContent = `${data.full_name} | خروج`;
+      authLink.href = "#";
+      authLink.addEventListener("click", logoutUser);
+      console.log("User is authenticated:", data);
+    } else {
+      sessionStorage.removeItem("authToken");
+      console.log("Authentication failed:", data);
+    }
+
+  } catch (error) {
+    console.error("Could not verify authentication:", error);
+  }
+}
+
+checkAuthStatus();
+
+async function logoutUser(event) {
+  event.preventDefault();
+
+  const token = sessionStorage.getItem("authToken");
+
+  try {
+    const response = await fetch(
+      "http://127.0.0.1:8000/api/users/logout/",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Token ${token}`
+        }
+      }
+    );
+
+    if (response.ok) {
+      sessionStorage.removeItem("authToken");
+
+      console.log("Logout successful!");
+
+      window.location.reload();
+    } else {
+      console.log("Logout failed:", await response.json());
+    }
+
+  } catch (error) {
+    console.error("Logout request failed:", error);
+  }
+}
+
