@@ -1,4 +1,7 @@
-/* RESET */
+
+/* ==============================
+   RESET
+============================== */
 
 *,
 *::before,
@@ -22,7 +25,9 @@ body {
 }
 
 
-/* HEADER */
+/* ==============================
+   HEADER
+============================== */
 
 .header {
   width: 100%;
@@ -33,7 +38,9 @@ body {
   align-items: center;
   gap: 30px;
   background: #111827;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 10;
 }
 
 
@@ -55,7 +62,9 @@ body {
 }
 
 
-/* SEARCH BAR */
+/* ==============================
+   SEARCH BAR
+============================== */
 
 .search-bar {
   display: flex;
@@ -86,11 +95,12 @@ body {
   color: white;
   text-align: right;
   font-size: 15px;
+  font-family: inherit;
 }
 
 .search-bar input::placeholder {
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  font-size: 20px;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 17px;
   color: #9ca3af;
 }
 
@@ -112,7 +122,9 @@ body {
 }
 
 
-/* HEADER LEFT */
+/* ==============================
+   HEADER LEFT
+============================== */
 
 .header-left-items {
   flex-shrink: 0;
@@ -122,7 +134,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 80px;
+  gap: 55px;
   padding: 0;
   list-style: none;
 }
@@ -147,18 +159,21 @@ body {
   font-size: 16px;
   font-weight: bold;
 }
+
 .login-link {
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .login-link:hover {
-    color: #60a5fa;
+  color: #60a5fa;
 }
 
 
-/* SVG ICONS */
+/* ==============================
+   SVG ICONS
+============================== */
 
 .cart-icon,
 .theme-icon {
@@ -177,7 +192,9 @@ body {
 }
 
 
-/* CART COUNT */
+/* ==============================
+   CART COUNT
+============================== */
 
 .cart-count {
   position: absolute;
@@ -197,59 +214,144 @@ body {
 }
 
 
-/* PRODUCTS */
+/* ==============================
+   PRODUCTS SECTION
+============================== */
 
 .products-container {
-  width: 100%;
+  width: 92%;
+  max-width: 1500px;
+  margin: 60px auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  padding: 35px 0;
+  gap: 65px;
 }
 
-.products-container h1 {
-  width: 90%;
-  text-align: right;
-  font-size: 23px;
+.category-section {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* CATEGORY HEADING */
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e2e8f0;
+  position: relative;
+}
+
+.category-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  width: 75px;
+  height: 2px;
+  background: #2563eb;
+  border-radius: 10px;
+}
+
+.category-heading h2 {
+  font-size: 25px;
   font-weight: 700;
   color: #1e293b;
-  margin-top: 15px;
+  margin: 5px 0 0;
+}
+
+.category-heading h2 span {
+  font-size: 25px;
+  color: #2563eb;
+  margin-right: 8px;
+  letter-spacing: 1px;
+}
+
+.category-subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #2563eb;
+  opacity: 0.85;
+}
+
+.category-count {
+  font-size: 12px;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
 }
 
 
-/* PRODUCT CONTAINERS */
+/* ==============================
+   PRODUCT CONTAINERS
+============================== */
 
 .gpu-container,
 .cpu-container,
 .ram-container,
 .monitor-container {
-  width: 90%;
+  width: 100%;
   display: flex;
-  gap: 20px;
+  gap: 18px;
   padding: 20px;
   overflow-x: auto;
   overflow-y: hidden;
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
   scrollbar-width: thin;
   scrollbar-color: #94a3b8 #f1f5f9;
 }
 
+.gpu-container::-webkit-scrollbar,
+.cpu-container::-webkit-scrollbar,
+.ram-container::-webkit-scrollbar,
+.monitor-container::-webkit-scrollbar {
+  height: 6px;
+}
 
-/* PRODUCT CARDS */
+.gpu-container::-webkit-scrollbar-track,
+.cpu-container::-webkit-scrollbar-track,
+.ram-container::-webkit-scrollbar-track,
+.monitor-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.gpu-container::-webkit-scrollbar-thumb,
+.cpu-container::-webkit-scrollbar-thumb,
+.ram-container::-webkit-scrollbar-thumb,
+.monitor-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.gpu-container::-webkit-scrollbar-thumb:hover,
+.cpu-container::-webkit-scrollbar-thumb:hover,
+.ram-container::-webkit-scrollbar-thumb:hover,
+.monitor-container::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+
+/* ==============================
+   PRODUCT CARDS
+============================== */
 
 .card {
   flex: 0 0 250px;
+  min-width: 0;
   height: 330px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  background: white;
+  background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
   cursor: pointer;
@@ -277,6 +379,7 @@ body {
   font-size: 16px;
   font-weight: bold;
   text-align: center;
+  color: #1e293b;
 }
 
 .card p {
@@ -286,7 +389,9 @@ body {
 }
 
 
-/* CART OVERLAY */
+/* ==============================
+   CART OVERLAY
+============================== */
 
 .cart-overlay {
   position: fixed;
@@ -304,7 +409,9 @@ body {
 }
 
 
-/* CART SIDEBAR */
+/* ==============================
+   CART SIDEBAR
+============================== */
 
 .cart-sidebar {
   position: fixed;
@@ -356,7 +463,9 @@ body {
 }
 
 
-/* CART ITEMS */
+/* ==============================
+   CART ITEMS
+============================== */
 
 .cart-items {
   flex: 1;
@@ -366,9 +475,6 @@ body {
   flex-direction: column;
   gap: 12px;
 }
-
-
-/* INDIVIDUAL CART ITEM */
 
 .cart-item {
   display: flex;
@@ -416,7 +522,9 @@ body {
 }
 
 
-/* QUANTITY CONTROLS */
+/* ==============================
+   QUANTITY CONTROLS
+============================== */
 
 .quantity-controls {
   display: flex;
@@ -471,7 +579,9 @@ body {
 }
 
 
-/* CART FOOTER */
+/* ==============================
+   CART FOOTER
+============================== */
 
 .cart-footer {
   padding: 20px;
@@ -516,14 +626,16 @@ body {
 }
 
 
-/* FOOTER */
+/* ==============================
+   FOOTER
+============================== */
 
 .site-footer {
   margin-top: 80px;
   padding: 30px 20px;
   text-align: center;
   color: #94a3b8;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(15, 23, 42, 0.95);
   border-top: 1px solid rgba(96, 165, 250, 0.2);
   backdrop-filter: blur(12px);
 }
@@ -566,7 +678,26 @@ body {
 }
 
 
-/* RESPONSIVE */
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1100px) {
+
+  .header-ul {
+    gap: 30px;
+  }
+
+  .header-right-items {
+    gap: 15px;
+  }
+
+  .header-right-items img {
+    width: 110px;
+  }
+
+}
+
 
 @media (max-width: 900px) {
 
@@ -579,15 +710,16 @@ body {
     gap: 20px;
   }
 
-  .header-right-items {
-    gap: 15px;
+  .header-right-items img {
+    width: 90px;
   }
 
-  .header-right-items img {
-    width: 100px;
+  .products-container {
+    width: 95%;
   }
 
 }
+
 
 @media (max-width: 600px) {
 
@@ -606,18 +738,47 @@ body {
 
   .header-ul {
     justify-content: space-around;
+    gap: 15px;
   }
 
   .search-bar input::placeholder {
     font-size: 14px;
   }
 
-  .products-container h1 {
-    font-size: 18px;
+  .products-container {
+    width: 94%;
+    margin: 35px auto;
+    gap: 45px;
+  }
+
+  .category-heading h2 {
+    font-size: 19px;
+  }
+
+  .category-heading h2 span {
+    font-size: 12px;
+  }
+
+  .category-count {
+    font-size: 10px;
+  }
+
+  .gpu-container,
+  .cpu-container,
+  .ram-container,
+  .monitor-container {
+    padding: 12px;
+    gap: 12px;
   }
 
   .card {
     flex-basis: 210px;
+    height: 300px;
+    padding: 14px;
+  }
+
+  .card img {
+    height: 160px;
   }
 
   .site-footer p {

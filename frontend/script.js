@@ -15,6 +15,8 @@ const cartTotal = document.querySelector(".cart-total");
 const cartCount = document.querySelector(".cart-count");
 const checkoutBtn = document.querySelector(".checkout-btn");
 
+const searchInput = document.querySelector(".search-bar input");
+const searchButton = document.querySelector("#search-button");
 
 /*  CART OPEN / CLOSE  */
 
@@ -37,258 +39,7 @@ cartOverlay.addEventListener("click", closeCartSidebar);
 
 /*  PRODUCTS ARRAY  */
 
-const products = [
-  // GPU
-  {
-    id: 1,
-    name: "RX 9070 XT",
-    price: 120,
-    category: "gpu",
-    image: "/images/GPU/9070.png",
-  },
-
-  {
-    id: 2,
-    name: "RX 9060 XT",
-    price: 100,
-    category: "gpu",
-    image: "/images/GPU/9060.png",
-  },
-
-  {
-    id: 3,
-    name: "RX 6800 XT",
-    price: 90,
-    category: "gpu",
-    image: "/images/GPU/6800XT.jpg",
-  },
-
-  {
-    id: 4,
-    name: "RTX 5080",
-    price: 230,
-    category: "gpu",
-    image: "/images/GPU/5080.jpg",
-  },
-
-  {
-    id: 5,
-    name: "RTX 5060",
-    price: 200,
-    category: "gpu",
-    image: "/images/GPU/5060.png",
-  },
-
-  {
-    id: 6,
-    name: "RTX 5090 TI",
-    price: 120,
-    category: "gpu",
-    image: "/images/GPU/2.png",
-  },
-
-  {
-    id: 7,
-    name: "RX 7950 XT",
-    price: 100,
-    category: "gpu",
-    image: "/images/GPU/3.jpg",
-  },
-
-  {
-    id: 8,
-    name: "RX 9080 XT",
-    price: 240,
-    category: "gpu",
-    image: "/images/GPU/4.jpg",
-  },
-
-
-  // CPU
-
-  {
-    id: 9,
-    name: "core ultra 9 790",
-    price: 70,
-    category: "cpu",
-    image: "/images/CPU/core 9 ultra.jpg",
-  },
-
-  {
-    id: 10,
-    name: "core 5 ultra 545",
-    price: 45,
-    category: "cpu",
-    image: "/images/CPU/core ultra 5.png",
-  },
-
-  {
-    id: 11,
-    name: "i9 9900k",
-    price: 80,
-    category: "cpu",
-    image: "/images/CPU/i9 9900k.jpg",
-  },
-
-  {
-    id: 12,
-    name: "Ryzen 3 3500",
-    price: 15,
-    category: "cpu",
-    image: "/images/CPU/ryzeb.jpg",
-  },
-
-  {
-    id: 13,
-    name: "Ryzen 5 5600",
-    price: 20,
-    category: "cpu",
-    image: "/images/CPU/ryzen.jpg",
-  },
-
-  {
-    id: 14,
-    name: "Ryzen 9 9000",
-    price: 40,
-    category: "cpu",
-    image: "/images/CPU/ryzen9000.jpg",
-  },
-
-
-  // RAM
-
-  {
-    id: 15,
-    name: "8GB DDR4",
-    price: 30,
-    category: "ram",
-    image: "/images/RAM/1.jpg",
-  },
-
-  {
-    id: 16,
-    name: "8GB DDR5",
-    price: 40,
-    category: "ram",
-    image: "/images/RAM/2.jpg",
-  },
-
-  {
-    id: 17,
-    name: "64GB DDR5",
-    price: 290,
-    category: "ram",
-    image: "/images/RAM/3.jpg",
-  },
-
-  {
-    id: 18,
-    name: "64GB DDR4",
-    price: 225,
-    category: "ram",
-    image: "/images/RAM/4.png",
-  },
-
-  {
-    id: 19,
-    name: "8GB DDR5",
-    price: 80,
-    category: "ram",
-    image: "/images/RAM/5.jpg",
-  },
-
-  {
-    id: 20,
-    name: "16GB DDR4",
-    price: 58,
-    category: "ram",
-    image: "/images/RAM/6.jpg",
-  },
-
-  {
-    id: 21,
-    name: "32GB DDR5",
-    price: 160,
-    category: "ram",
-    image: "/images/RAM/7.png",
-  },
-
-  {
-    id: 22,
-    name: "32GB DDR4",
-    price: 100,
-    category: "ram",
-    image: "/images/RAM/8.jpg",
-  },
-
-
-  // MONITORS
-
-  {
-    id: 23,
-    name: "LG 32 Inch 4K",
-    price: 120,
-    category: "monitor",
-    image: "/images/Monitor/1.jpg",
-  },
-
-  {
-    id: 24,
-    name: "LG 27 Inch FHD",
-    price: 100,
-    category: "monitor",
-    image: "/images/Monitor/2.png",
-  },
-
-  {
-    id: 25,
-    name: "ASUS ROG 32 Inch QHD",
-    price: 160,
-    category: "monitor",
-    image: "/images/Monitor/3.jpg",
-  },
-
-  {
-    id: 26,
-    name: "SAMSUNG 48 Inch OLED",
-    price: 400,
-    category: "monitor",
-    image: "/images/Monitor/4.jpg",
-  },
-
-  {
-    id: 27,
-    name: "SAMSUNG 49 Inch OLED",
-    price: 434,
-    category: "monitor",
-    image: "/images/Monitor/5.jpg",
-  },
-
-  {
-    id: 28,
-    name: "SAMSUNG 28 Inch FHD",
-    price: 90,
-    category: "monitor",
-    image: "/images/Monitor/6.jpg",
-  },
-
-  {
-    id: 29,
-    name: "ASUS 34 inch 4K",
-    price: 190,
-    category: "monitor",
-    image: "/images/Monitor/7.jpg",
-  },
-
-  {
-    id: 31,
-    name: "ASUS 32 inch QHD",
-    price: 150,
-    category: "monitor",
-    image: "/images/Monitor/8.jpg",
-  },
-
-];
+let products = [];
 
 
 /*  PRODUCT RENDERING  */
@@ -300,25 +51,73 @@ const containers = {
   monitor: monitorContainer,
 };
 
+// getting the products from django/products database
+async function getProducts(searchTerm = "") {
+  try {
+    const url = new URL("http://127.0.0.1:8000/api/products/");
+
+    if (searchTerm) {
+      // this line auto creates backend search URL like /api/products/?search=RTX
+      url.searchParams.set("search", searchTerm);
+    }
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch products");
+    }
+
+    products = await response.json();
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+getProducts();
+
+
+// searching event listeners
+let searchTimeout;
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimeout);
+
+  searchTimeout = setTimeout(() => {
+    getProducts(searchInput.value.trim());
+  }, 300);
+});
+
+
 
 // Generate product cards.
-products.forEach((product) => {
+function renderProducts() {
 
-  const cardHTML = `
-    <article class="card" data-id="${product.id}">
-      <img src="${product.image}" alt="${product.name}">
-      <h3>${product.name}</h3>
-      <p>${product.price} دلار</p>
-    </article>
+  // Clear existing products
+  Object.values(containers).forEach(container => {
+    container.innerHTML = "";
+  });
 
-  `;
+  products.forEach((product) => {
 
-  containers[product.category].insertAdjacentHTML(
-    "beforeend",
-    cardHTML
-  );
+    const cardHTML = `
+            <article class="card" data-id="${product.id}">
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>${product.price} دلار</p>
+            </article>
+        `;
 
-});
+    containers[product.category].insertAdjacentHTML(
+      "beforeend",
+      cardHTML
+    );
+
+  });
+
+}
 
 
 /*  HORIZONTAL SCROLL  */
