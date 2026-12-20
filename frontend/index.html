@@ -10,6 +10,7 @@
 </head>
 
 <body>
+
   <!-- HEADER -->
   <header class="header">
     <div class="header-right-items">
@@ -31,18 +32,20 @@
 
     <div class="header-left-items">
       <ul class="header-ul">
+        <li>
+          <button id="logout-button" class="logout-button" type="button" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>خروج</span>
+          </button>
+        </li>
         <li>021-910000</li>
         <li>
           <a href="login.html" class="login-link" id="auth-link">ورود | ثبت نام</a>
-        </li>
-        <li>
-          <svg class="theme-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472
-             c.405-.022.617.463.402.807
-             a6.5 6.5 0 0 0 8.268 8.268
-             c.344-.215.829-.003.803.397Z" />
-          </svg>
         </li>
         <li id="cart">
           <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
@@ -53,6 +56,7 @@
           </svg>
           <span class="cart-count">0</span>
         </li>
+
       </ul>
     </div>
   </header>
@@ -126,9 +130,13 @@
   </section>
 
 
+  <div class="toast" id="toast">
+    <span class="toast-icon">✓</span>
+    <span>محصول به سبد خرید اضافه شد</span>
+  </div>
+
 
   <script src="./script.js"></script>
-
 </body>
 
 </html>

@@ -18,6 +18,8 @@ const checkoutBtn = document.querySelector(".checkout-btn");
 const searchInput = document.querySelector(".search-bar input");
 const searchButton = document.querySelector("#search-button");
 
+const addToCartSound = new Audio("./sounds/add-to-cart.wav");
+
 /*  CART OPEN / CLOSE  */
 
 function openCart() {
@@ -194,6 +196,21 @@ function saveCart() {
 }
 
 
+// add to cart popup
+const toast = document.querySelector("#toast");
+let toastTimeout;
+
+function showToast() {
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 1000);
+}
+
+
 /*  ADD TO CART  */
 
 // Event delegation for all product categories.
@@ -226,8 +243,14 @@ document.querySelector(".products-container")
     }
 
     renderCart();
+    showToast();
+    addToCartSound.currentTime = 0;
+    addToCartSound.play();
 
   });
+
+
+
 
 
 /*  RENDER CART  */
@@ -454,9 +477,9 @@ renderCart();
 
 async function checkAuthStatus() {
   const authLink = document.getElementById("auth-link");
+  const logoutButton = document.getElementById("logout-button");
   const token = sessionStorage.getItem("authToken");
 
-  // No token means the user is logged out
   if (!token) {
     return;
   }
@@ -467,7 +490,7 @@ async function checkAuthStatus() {
       {
         method: "GET",
         headers: {
-          "Authorization": `Token ${token}`
+          Authorization: `Token ${token}`
         }
       }
     );
@@ -475,13 +498,15 @@ async function checkAuthStatus() {
     const data = await response.json();
 
     if (response.ok) {
-      authLink.textContent = `${data.full_name} | خروج`;
+      authLink.textContent = data.full_name;
       authLink.href = "#";
-      authLink.addEventListener("click", logoutUser);
+
+      logoutButton.hidden = false;
+      logoutButton.addEventListener("click", logoutUser);
+
       console.log("User is authenticated:", data);
     } else {
       sessionStorage.removeItem("authToken");
-      console.log("Authentication failed:", data);
     }
 
   } catch (error) {
