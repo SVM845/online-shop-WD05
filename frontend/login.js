@@ -2,6 +2,7 @@ const loginTab = document.getElementById("login-tab");
 const signupTab = document.getElementById("signup-tab");
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
+const loginError = document.getElementById("login-error");
 
 loginTab.addEventListener("click", () => {
     loginTab.classList.add("active");
@@ -146,7 +147,7 @@ loginForm.addEventListener("submit", async (event) => {
         console.log("Token saved!");
         window.location.href = "./index.html";
     } else {
-        console.log(data);
+        loginError.classList.remove("hidden");
     }
     console.log("Status:", response.status);
 

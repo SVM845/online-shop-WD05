@@ -39,7 +39,7 @@
             <form id="login-form" class="auth-form">
 
                 <div class="form-group">
-                    <label for="login-email">ایمیل یا شماره موبایل</label>
+                    <label for="login-email">ایمیل</label>
                     <input type="text" id="login-email" placeholder="ایمیل یا شماره موبایل خود را وارد کنید" required>
                 </div>
 
@@ -56,7 +56,9 @@
 
                     <a href="#">فراموشی رمز عبور؟</a>
                 </div>
-
+                <p id="login-error" class="login-error hidden">
+                    ایمیل یا رمز عبور اشتباه است
+                </p>
                 <button type="submit" class="submit-btn">
                     ورود به حساب
                 </button>
@@ -94,13 +96,13 @@
 
             </form>
 
-            <div class="auth-divider">
-                <span>یا</span>
+            <!-- <div class="auth-divider">
+                <span></span>
             </div>
 
             <p class="auth-footer">
                 با ورود به سایت، قوانین و مقررات sVm Computer را می‌پذیرید.
-            </p>
+            </p> -->
 
         </div>
 
